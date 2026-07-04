@@ -1,0 +1,17 @@
+{% extends 'task/base.html' %}
+
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+    <div class="frontpage">
+        <h1>{{ title }}</h1>
+
+        <p>Random text for the frontpage.</p>
+
+        {% for task in tasks %}
+            <div>
+                <p>{{ task.title }}</p>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}
