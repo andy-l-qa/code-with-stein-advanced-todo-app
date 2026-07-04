@@ -1,3 +1,12 @@
 from django.shortcuts import render
 
-# Create your views here.
+from .models import Category
+
+def detail(request, pk):
+    category = Category.objects.get(pk=pk)
+
+    context = {
+        'category': category,
+    }
+
+    return render(request, 'category/detail.html', context)

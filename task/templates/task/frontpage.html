@@ -8,9 +8,23 @@
 
         <p>Random text for the frontpage.</p>
 
+        <form method="post" action=".">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button>Submit</button>
+        </form>
+
         {% for task in tasks %}
+            {% include 'task/partials/tasks.html' %}
+        {% endfor %}
+
+        <hr>
+
+        {% for category in categories %}
             <div>
-                <p>{{ task.title }}</p>
+                <p><a href="{% url 'category_detail' category.id %}">{{ category.title }}</a></p>
             </div>
         {% endfor %}
     </div>
