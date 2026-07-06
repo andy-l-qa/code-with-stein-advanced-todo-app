@@ -1,5 +1,8 @@
 <div class="bg-gray-100 p-4 rounded-xl mb-4">
     <p class="font-bold">{{ task.title }}</p>
+
+    <time>{{ task.created_at|date:"Y-m-d H:i:s" }}</time>
+
     <div class="flex space-x-4">
         <p>
             {% if task.is_done %}

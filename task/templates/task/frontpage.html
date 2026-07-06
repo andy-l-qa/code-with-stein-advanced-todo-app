@@ -20,6 +20,16 @@
             {% for task in tasks %}
                 {% include 'task/partials/tasks.html' %}
             {% endfor %}
+
+            {% if tasks.has_previous %}
+                <a href="?page={{ tasks.previous_page_number }}">Previous</a>
+            {% endif %}
+
+            {% if tasks.has_next %}
+                <a href="?page={{ tasks.next_page_number }}">Next</a>
+            {% endif %}
+
+            Total pages: {{ tasks.paginator.num_pages }}
         </section>
         
         <sidebar class="w-1/3 bg-gray-100 py-4 px-8 rounded-xl">

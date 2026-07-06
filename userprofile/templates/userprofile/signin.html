@@ -1,0 +1,24 @@
+{% extends 'task/base.html' %}
+
+{% block title %}Sign in{% endblock %}
+
+{% block content %}
+    <div class="frontpage">
+        <h1 class="text-xl mb-6">Sign in</h1>
+
+        <form method="post" action=".">
+            {% csrf_token %}
+
+            {% comment %} {{ form.non_field_errors }}
+
+            <label for="{{ form.username.id_for_label }}">Username</label>
+            {{ form.username }} {% endcomment %}
+
+            <div class="space-y-4">
+                {{ form.as_p }}
+            </div>
+
+            <button class="mt-4 py-4 px-8 bg-blue-800 text-white rounded-xl">Submit</button>
+        </form>
+    </div>
+{% endblock %}

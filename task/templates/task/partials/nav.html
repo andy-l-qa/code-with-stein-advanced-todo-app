@@ -1,8 +1,24 @@
 <nav class="py-6 px-8 bg-blue-800 text-white flex items-center justify-between">
     <h1 class="text-xl">Todo</h1>
 
-    <form method="get" action="{% url 'search' %}">
-        <input type="search" name="query" placeholder="Find a task..." class="py-2 px-4 bg-blue-600 rounded-xl">
-        <button class="py-2 px-4 bg-sky-500 text-white rounded-xl cursor-pointer hover:bg-sky-700">Search</button>
-    </form>
+    {% if request.user.is_authenticated %}
+        <form method="get" action="{% url 'search' %}">
+            <input type="search" name="query" placeholder="Find a task..." class="py-2 px-4 bg-blue-600 rounded-xl">
+            <button class="py-2 px-4 bg-sky-500 text-white rounded-xl cursor-pointer hover:bg-sky-700">Search</button>
+        </form>
+
+        <div>
+            {{ request.user.username }}
+        </div>
+
+        <form action="{% url 'signout' %}" method="post">
+            {% csrf_token %}
+            <button class="py-2 px-4 bg-sky-500 text-white rounded-xl">Log out</button>
+        </form>
+    {% else %}
+        <div class="flex space-x-4">
+            <a href="/signup/" class="py-2 px-4 bg-gray-500 text-white rounded-xl">Sign up</a>
+            <a href="/signin/" class="py-2 px-4 bg-sky-500 text-white rounded-xl">Sign in</a>
+        </div>
+    {% endif %}
 </nav>
